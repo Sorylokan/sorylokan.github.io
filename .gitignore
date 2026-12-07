@@ -54,3 +54,6 @@ games/scripts1.js
 games/styles1.css
 Dev_Files/
 tests/
+
+# ---- Claude (guide local) ----
+CLAUDE.md
