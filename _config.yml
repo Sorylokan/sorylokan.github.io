@@ -27,6 +27,9 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: page }
+  # Outils perso non répertoriés : hors du plan du site pour les moteurs de recherche
+  - scope: { path: "tools/decompte.html" }
+    values: { sitemap: false }
 
 # Ancien moteur : exclu du build jusqu'à sa suppression (étape 5 de la refonte)
 exclude:
