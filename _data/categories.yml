@@ -1,0 +1,10 @@
+# Catégories de la page Work, dans l'ordre d'affichage.
+# Une catégorie sans projet n'apparaît nulle part.
+- id: streamerbot
+  label: Streamer.bot
+- id: tools
+  label: Tools
+- id: streaming
+  label: Streaming
+- id: minecraft
+  label: Minecraft

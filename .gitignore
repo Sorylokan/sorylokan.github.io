@@ -55,5 +55,14 @@ games/styles1.css
 Dev_Files/
 tests/
 
+# ---- Jekyll (aperçu local) ----
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+Gemfile.lock
+
 # ---- Claude (guide local) ----
 CLAUDE.md

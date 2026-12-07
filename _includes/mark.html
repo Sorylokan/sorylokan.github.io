@@ -1,0 +1,6 @@
+{%- comment -%} Logo d'un projet : son icône si l'en-tête en déclare une, sinon `mark`, sinon l'initiale du titre. {%- endcomment -%}
+{%- assign m = include.p.mark -%}
+{%- unless m -%}{%- assign m = include.p.title | slice: 0 -%}{%- endunless -%}
+<span class="mark{% if include.big %} mark-big{% endif %}" aria-hidden="true">
+  {%- if include.p.icon -%}<img src="{{ include.p.icon | relative_url }}" alt="">{%- else -%}{{ m }}{%- endif -%}
+</span>

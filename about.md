@@ -1,45 +1,20 @@
-# <img src="https://images.emojiterra.com/twitter/v14.0/1024px/1f1ec-1f1e7.png" width="30px"> • About Me
+---
+title: About
+permalink: /about/
+---
 
-Hi, I’m Valentin - online I go by Sorylokan.
+Hi, I'm Valentin. Online I go by Sorylokan.
 
-This site is my playground to learn front‑end (with Copilot), share creations, and centralize projects.
+I make logos and OBS overlays, I stream now and then, and I write Streamer.bot scripts and extensions. I'm not a developer by training: I learn C# and front-end as I go, with Copilot reviewing what I write. What I want is tools that are easy to understand and easy to make your own.
 
-### What I do
-- Graphic design (logos, OBS overlays)
-- Occasional streaming
-- Streamer.bot scripts and extensions
+This site is where I put all of it.
 
-### Find my tools:
-- {"Streamer.bot"-p}(?p=content/streamerbot/index) ◇ extensions & tools
-- {"Streaming & Overlays"-n}(?p=content/streaming/index) ◇ overlays & editing
+## Find me
 
-### Links
-> {"Bluesky"-n}(https://bsky.app/profile/sorylokan.bsky.social)
-> {"Twitch"-p}(https://twitch.tv/sorylokan)
-> {"YouTube"-g}(https://www.youtube.com/@sorylokan)
-> {"Ko-fi"-n}(https://ko-fi.com/sorylokan)
-> {"Twitter (X)"-s}(https://x.com/Sorylokan_off)
+- [Twitch](https://twitch.tv/sorylokan)
+- [YouTube](https://www.youtube.com/@sorylokan)
+- [Bluesky](https://bsky.app/profile/sorylokan.bsky.social)
+- [X](https://x.com/Sorylokan_off)
+- [Ko-fi](https://ko-fi.com/sorylokan), if something here saved you time
 
-***
-
-# <img src="https://images.emojiterra.com/twitter/v14.0/1024px/1f1eb-1f1f7.png" width="30px"> • À propos de moi
-
-Salut, moi c’est Valentin - mais ici on me connaît sous le pseudo Sorylokan.
-
-Ce site est mon terrain de jeu pour apprendre le front-end (aidé par Copilot), partager des créations et centraliser mes projets.
-
-### Ce que je fais
-- Design graphique (logos, overlays OBS)
-- Streaming à mes heures
-- Scripts et extensions pour Streamer.bot
-
-### Ce que tu trouveras ici
-- {"Streamer.bot"-p}(?p=content/streamerbot/index) ◇ extensions et outils
-- {"Streaming & Overlays"-n}(?p=content/streaming/index) ◇ overlays et montage
-
-### Mes liens
-> {"Bluesky"-n}(https://bsky.app/profile/sorylokan.bsky.social)
-> {"Twitch"-p}(https://twitch.tv/sorylokan)
-> {"YouTube"-g}(https://www.youtube.com/@sorylokan)
-> {"Ko-fi"-n}(https://ko-fi.com/sorylokan)
-> {"Twitter (X)"-s}(https://x.com/Sorylokan_off)
+For help with an extension, the Streamer.bot Discord is the fastest way to reach me.

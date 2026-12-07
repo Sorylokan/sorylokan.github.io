@@ -1,0 +1,7 @@
+{%- comment -%}
+  Bouton qui copie un texte long (chaîne d'import Streamer.bot…).
+  Usage : {% include copy.html src="/assets/sb/fichier.txt" label="Copy the import string" %}
+{%- endcomment -%}
+<div class="copy">
+  <button class="btn" type="button" data-copy-src="{{ include.src | relative_url }}">{% include icon.html name="copy" size=16 %}<span>{{ include.label | default: "Copy" }}</span></button>
+</div>

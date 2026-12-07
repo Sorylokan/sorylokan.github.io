@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  Une page projet, ou une de ses sous-pages (docs, changelog…).
+  La page principale n'a pas de `tab` ; les sous-pages ont `tab: Docs` et le même `project`.
+  L'en-tête vient toujours de la page principale.
+{%- endcomment -%}
+{%- assign family = site.work | where: "project", page.project | where_exp: "p", "p.lang == page.lang" -%}
+{%- assign main = family | where_exp: "p", "p.tab == nil" | first -%}
+{%- assign subs = family | where_exp: "p", "p.tab != nil" | sort: "tab_order" -%}
+{%- assign cat = site.data.categories | where: "id", main.category | first -%}
+<div class="wrap">
+  <nav class="crumbs meta" aria-label="Breadcrumb">
+    <a href="{{ '/work/' | relative_url }}">Work</a> / <a href="{{ '/work/' | relative_url }}#{{ cat.id }}">{{ cat.label }}</a> / <span>{{ main.title }}</span>
+  </nav>
+
+  <header class="proj-head">
+    {% include mark.html p=main big=true %}
+    <div class="proj-id">
+      <p class="meta">{% include num.html n=main.num %}{% if main.subtitle %} · {{ main.subtitle }}{% endif %}</p>
+      <h1>{{ main.title }}</h1>
+      {% if main.tagline %}<p class="lede">{{ main.tagline }}</p>{% endif %}
+      {%- if main.links -%}
+      <div class="actions">
+        {%- for l in main.links -%}
+        <a class="btn{% if forloop.first %} btn-primary{% endif %}" href="{{ l.url | relative_url }}">{{ l.label }}{% if l.url contains "://" %}{% include icon.html name="external" size=14 %}{% endif %}</a>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- if subs.size > 0 -%}
+  <nav class="tabs" aria-label="{{ main.title }} pages">
+    <a href="{{ main.url | relative_url }}" {% if page.tab == nil %}aria-current="page"{% endif %}>Overview</a>
+    {%- for s in subs -%}
+    <a href="{{ s.url | relative_url }}" {% if page.url == s.url %}aria-current="page"{% endif %}>{{ s.tab }}</a>
+    {%- endfor -%}
+  </nav>
+  {%- endif -%}
+
+  <div class="proj-body">
+    <article class="doc">
+      {{ content }}
+    </article>
+    <aside class="proj-aside" aria-label="Details">
+      {%- if main.version or main.updated or main.needs -%}
+      <dl class="facts">
+        {% if main.version %}<dt>Version</dt><dd>{{ main.version }}</dd>{% endif %}
+        {% if main.updated %}<dt>Updated</dt><dd>{{ main.updated | date: "%-d %b %Y" }}</dd>{% endif %}
+        {% if main.needs %}<dt>Needs</dt><dd>{{ main.needs }}</dd>{% endif %}
+      </dl>
+      {%- endif -%}
+      <nav class="toc" aria-label="On this page" hidden>
+        <p class="meta">On this page</p>
+        <ul></ul>
+      </nav>
+    </aside>
+  </div>
+</div>

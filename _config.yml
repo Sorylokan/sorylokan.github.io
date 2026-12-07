@@ -1,0 +1,54 @@
+title: Sorylokan
+description: Streamer.bot extensions, OBS overlays and small browser tools by Sorylokan.
+url: https://sorylokan.github.io
+baseurl: ""
+lang: en
+twitch: sorylokan
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+collections:
+  work:
+    output: true
+    permalink: /work/:path/
+
+defaults:
+  - scope: { path: "", type: work }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+# Ancien moteur : exclu du build jusqu'à sa suppression (étape 5 de la refonte)
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - content
+  - fr
+  - public
+  - state
+  - _shared
+  - nav.json
+  - home.md
+  - assets/js/modules
+  - assets/css/components.css
+  - assets/css/core.css
+  - assets/css/layout.css
+  - assets/css/style-dark.css
+  - assets/css/style-light.css
+  - assets/css/hub-minecraft.css
+  - assets/css/hub-projects.css
+  - assets/css/hub-streamerbot.css
+  - assets/css/hub-streaming.css

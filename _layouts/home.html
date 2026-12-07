@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- assign projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang != 'fr'" | sort: "num" | reverse -%}
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ page.headline }}</h1>
+      <div class="lede">{{ content }}</div>
+    </div>
+    <svg class="constellation" viewBox="0 0 300 220" aria-hidden="true">
+      <g class="c-lines"><path d="M30 170 95 120 150 140 210 70 270 50M150 140l25 60M95 120l25-80"/></g>
+      <g class="c-stars"><circle cx="30" cy="170" r="2"/><circle cx="95" cy="120" r="2.5"/><circle cx="150" cy="140" r="2"/><circle cx="270" cy="50" r="2"/><circle cx="175" cy="200" r="1.8"/><circle cx="120" cy="40" r="2"/></g>
+      <path class="c-main" d="M210 58l2 10 10 2-10 2-2 10-2-10-10-2 10-2z"/>
+      <g class="c-dust"><circle cx="60" cy="60" r="1"/><circle cx="250" cy="150" r="1"/><circle cx="240" cy="190" r="1"/><circle cx="20" cy="100" r="1"/></g>
+    </svg>
+  </section>
+
+  <section aria-labelledby="recent">
+    <div class="section-head">
+      <h2 id="recent" class="eyebrow">Recent work</h2>
+      <a class="accent-link" href="{{ '/work/' | relative_url }}">All work →</a>
+    </div>
+    {%- for p in projects limit: 4 -%}
+    {%- assign cat = site.data.categories | where: "id", p.category | first -%}
+    <a class="ledger-row" href="{{ p.url | relative_url }}">
+      <span class="meta">{% include num.html n=p.num %}</span>
+      <span class="ledger-title">{{ p.title }}</span>
+      <span class="ledger-line">{{ p.tagline }}</span>
+      <span class="meta ledger-cat">{{ cat.label }}</span>
+    </a>
+    {%- endfor -%}
+  </section>
+</div>

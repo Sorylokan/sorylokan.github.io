@@ -1,0 +1,60 @@
+{%- assign url = page.url -%}
+{%- assign in_work = false -%}
+{%- if url contains "/work/" -%}{%- assign in_work = true -%}{%- endif -%}
+{%- assign projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang != 'fr'" -%}
+{%- assign current_cat = page.category -%}
+{%- if page.project and current_cat == nil -%}
+  {%- assign current_main = projects | where: "project", page.project | first -%}
+  {%- assign current_cat = current_main.category -%}
+{%- endif -%}
+<aside class="side" aria-label="Site">
+  <a class="side-brand" href="{{ '/' | relative_url }}">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z" fill="currentColor"/></svg>
+    {{ site.title }}
+  </a>
+
+  <nav class="side-nav" aria-label="Main">
+    <a href="{{ '/' | relative_url }}" {% if url == "/" %}aria-current="page"{% endif %}>{% include icon.html name="home" %}Home</a>
+    <a href="{{ '/work/' | relative_url }}" {% if url == "/work/" %}aria-current="page"{% elsif in_work %}class="is-parent"{% endif %}>{% include icon.html name="work" %}Work</a>
+    <a href="/games/">{% include icon.html name="games" %}<span>Games</span>{% include icon.html name="external" size=12 %}</a>
+    <a href="{{ '/about/' | relative_url }}" {% if url == "/about/" %}aria-current="page"{% endif %}>{% include icon.html name="about" %}About</a>
+  </nav>
+
+  <div class="side-group" aria-label="Work categories" role="group">
+    <p class="side-label">Work</p>
+    {%- for cat in site.data.categories -%}
+      {%- assign items = projects | where: "category", cat.id | sort: "num" | reverse -%}
+      {%- if items.size > 0 -%}
+        {%- assign open = false -%}
+        {%- if current_cat == cat.id -%}{%- assign open = true -%}{%- endif -%}
+        <a class="side-cat" href="{{ '/work/' | relative_url }}#{{ cat.id }}" data-cat="{{ cat.id }}" {% if open %}aria-expanded="true"{% endif %}>
+          {% if open %}{% include icon.html name="chevron-down" size=12 %}{% else %}{% include icon.html name="chevron-right" size=12 %}{% endif %}
+          <span>{{ cat.label }}</span><span class="count">{{ items.size }}</span>
+        </a>
+        {%- if open -%}
+        <div class="side-sub">
+          {%- for p in items -%}
+            <a href="{{ p.url | relative_url }}" {% if page.project == p.project %}aria-current="page"{% endif %}>{{ p.title }}</a>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="side-foot">
+    <a class="live" href="https://twitch.tv/{{ site.twitch }}" data-twitch="{{ site.twitch }}">
+      <span class="live-dot" aria-hidden="true"></span><span class="live-badge">LIVE</span>twitch.tv/{{ site.twitch }}
+    </a>
+    <div class="side-tools">
+      {%- if page.translation -%}
+        <a href="{{ page.translation | relative_url }}" hreflang="{% if page.lang == 'fr' %}en{% else %}fr{% endif %}">
+          {%- if page.lang == "fr" -%}<b>FR</b> / EN{%- else -%}EN / <b>FR</b>{%- endif -%}
+        </a>
+      {%- else -%}
+        <span>{{ page.lang | default: site.lang | upcase }}</span>
+      {%- endif -%}
+      <button class="theme-btn" type="button" aria-label="Toggle light / dark theme">{% include icon.html name="moon" size=16 %}{% include icon.html name="sun" size=16 %}</button>
+    </div>
+  </div>
+</aside>

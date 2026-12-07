@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- assign projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang != 'fr'" | sort: "num" | reverse -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1 data-work-title="{{ page.title }}">{{ page.title }}</h1>
+    <div class="lede">{{ content }}</div>
+  </header>
+
+  <div class="grid">
+    {%- for p in projects -%}
+    {%- assign cat = site.data.categories | where: "id", p.category | first -%}
+    <a class="card" href="{{ p.url | relative_url }}" data-cat="{{ p.category }}" data-cat-label="{{ cat.label }}">
+      <div class="card-top">
+        {% include mark.html p=p %}
+        <span class="meta">{% include num.html n=p.num %}</span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">{{ p.title }}</h2>
+        <p>{{ p.tagline }}</p>
+      </div>
+      <span class="eyebrow">{{ cat.label }}</span>
+    </a>
+    {%- endfor -%}
+  </div>
+</div>
