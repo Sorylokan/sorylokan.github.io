@@ -5,7 +5,7 @@ num: 7
 category: streamerbot
 subtitle: Webhook Embed Builder
 tagline: Build Discord embeds visually, then use them in any Streamer.bot action. What you see is what Discord gets.
-mark: W•
+icon: https://sorylokan.github.io/WEBWUI-Web_Interface/WEBWUI_Icon.svg
 version: Builder 1.4.0 · Script 1.1.2
 updated: 2026-02-14
 needs: Streamer.bot with WebSocket on, a Discord webhook
