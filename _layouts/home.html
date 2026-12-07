@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- assign projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang != 'fr'" | sort: "num" | reverse -%}
+{%- include lang.html -%}
 <div class="wrap">
   <section class="hero">
     <div class="hero-text">
@@ -18,13 +18,14 @@ layout: default
 
   <section aria-labelledby="recent">
     <div class="section-head">
-      <h2 id="recent" class="eyebrow">Recent work</h2>
-      <a class="accent-link" href="{{ '/work/' | relative_url }}">All work →</a>
+      <h2 id="recent" class="eyebrow">{{ t.recent }}</h2>
+      <a class="accent-link" href="{{ t.root | append: 'work/' | relative_url }}">{{ t.all_work }}</a>
     </div>
     {%- for p in projects limit: 4 -%}
-    {%- assign cat = site.data.categories | where: "id", p.category | first -%}
-    <a class="ledger-row" href="{{ p.url | relative_url }}">
-      <span class="meta">{% include num.html n=p.num %}</span>
+    {%- assign base = en_projects | where: "project", p.project | first -%}
+    {%- assign cat = site.data.categories | where: "id", base.category | first -%}
+    <a class="ledger-row" href="{{ p.url | relative_url }}"{% if p.lang != lang %} hreflang="en"{% endif %}>
+      <span class="meta">{% include num.html n=base.num %}</span>
       <span class="ledger-title">{{ p.title }}</span>
       <span class="ledger-line">{{ p.tagline }}</span>
       <span class="meta ledger-cat">{{ cat.label }}</span>

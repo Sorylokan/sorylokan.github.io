@@ -1,0 +1,52 @@
+{%- comment -%}
+  Anciennes adresses du site (avant la refonte) : index.html?p=content/... et fr/index.html?p=...
+  Elles arrivent toutes sur une page d'accueil ; ce script renvoie vers la nouvelle page.
+  Ajoute une ligne ici si un vieux lien partagé tombe à côté.
+{%- endcomment -%}
+{%- assign fr_work = site.work | where: "lang", "fr" | map: "url" -%}
+{%- assign fr_pages = site.pages | where: "lang", "fr" | map: "url" -%}
+{%- assign fr_urls = fr_work | concat: fr_pages -%}
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('p');
+    if (!p) return;
+    p = p.replace(/^\/+|\/+$/g, '').replace(/\.md$/, '').toLowerCase();
+    var ext = 'content/streamerbot/extensions/';
+    var map = {
+      'home': '',
+      'about': 'about/',
+      'content/streamerbot/index': 'work/#streamerbot',
+      'content/streaming/index': 'work/',
+      'content/minecraft/index': 'work/',
+      'content/minecraft/builds/tower-of-astralis': 'work/',
+      'content/minecraft/packs/mon-pack': 'work/',
+      'content/streaming/montage': 'work/',
+      'content/streaming/overlays/grand-wizardery': 'work/',
+      'content/streaming/overlays/starlight-reimagined': 'work/',
+      'content/projects/index': 'work/#tools',
+      'content/projects/easymultiplescreenshots/index': 'work/easy-multiple-screenshots/',
+      'dev/sb/mpvar': 'work/mpvar/',
+      'dev/sb/youtube-video-alert': 'work/youtube-video-alert/'
+    };
+    map[ext + 'webhook-embed-builder'] = 'work/webui/';
+    map[ext + 'docs/webhook-embed-builder'] = 'work/webui/docs/';
+    map[ext + 'webhook-embed-builder-docs'] = 'work/webui/docs/';
+    map[ext + 'essential-starter-kit'] = 'work/essential-starter-kit/';
+    map[ext + 'docs/essential-starter-kit'] = 'work/essential-starter-kit/docs/';
+    map[ext + 'dscrdwwe-resurgence'] = 'work/dscrdwwe-resurgence/';
+    map[ext + 'mpvar'] = 'work/mpvar/';
+    map[ext + 'obs-timer'] = 'work/obs-timer/';
+    map[ext + 'youtube-video-alert'] = 'work/youtube-video-alert/';
+
+    // Pages qui existent en français : un ancien lien de /fr/ y renvoie.
+    var fr = {{ fr_urls | jsonify }};
+    var target = map[p];
+    if (target === undefined) target = '';
+    var url = '{{ site.baseurl }}/' + target;
+    if (location.pathname.indexOf('/fr/') === 0) {
+      var frUrl = '{{ site.baseurl }}/fr/' + target;
+      if (fr.indexOf('/fr/' + target.split('#')[0]) !== -1) url = frUrl;
+    }
+    location.replace(url);
+  })();
+</script>

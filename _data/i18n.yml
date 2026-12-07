@@ -1,0 +1,37 @@
+# Textes de l'interface. Le contenu des pages, lui, est dans les .md.
+en:
+  root: /
+  home: Home
+  work: Work
+  games: Games
+  about: About
+  recent: Recent work
+  all_work: All work →
+  overview: Overview
+  on_this_page: On this page
+  version: Version
+  updated: Updated
+  needs: Needs
+  breadcrumb: Breadcrumb
+  footer: Sorylokan · made by hand
+  theme: Toggle light / dark theme
+  copy_done: Copied
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+fr:
+  root: /fr/
+  home: Accueil
+  work: Projets
+  games: Jeux
+  about: À propos
+  recent: Derniers projets
+  all_work: Tous les projets →
+  overview: Présentation
+  on_this_page: Sur cette page
+  version: Version
+  updated: Mis à jour
+  needs: Il faut
+  breadcrumb: Fil d'Ariane
+  footer: Sorylokan · fait main
+  theme: Basculer thème clair / sombre
+  copy_done: Copié
+  months: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]

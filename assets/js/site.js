@@ -62,7 +62,7 @@ document.querySelectorAll('[data-copy], [data-copy-src]').forEach((btn) => {
     await navigator.clipboard.writeText(text);
     const label = btn.querySelector('span');
     const before = label.textContent;
-    label.textContent = 'Copied';
+    label.textContent = (window.T && window.T.copy_done) || 'Copied';
     btn.classList.add('is-done');
     setTimeout(() => { label.textContent = before; btn.classList.remove('is-done'); }, 1800);
   });

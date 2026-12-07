@@ -273,6 +273,8 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 500; letter-spacing: -.
 .doc .success::before { content: "Tip"; }
 .doc .warning::before { content: "Heads up"; }
 .doc .danger::before { content: "Important"; }
+:lang(fr) .doc .success::before { content: "Astuce"; }
+:lang(fr) .doc .warning::before { content: "Attention"; }
 
 /* Bouton copier (chaînes d'import Streamer.bot) */
 .copy { display: flex; gap: 8px; align-items: center; margin: 0 0 16px; }

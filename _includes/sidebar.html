@@ -1,33 +1,40 @@
+{%- comment -%} Barre latérale. Suppose lang.html déjà inclus (lang, t, other_url, projects, en_projects). {%- endcomment -%}
 {%- assign url = page.url -%}
+{%- assign root = t.root | relative_url -%}
+{%- assign work_url = t.root | append: "work/" | relative_url -%}
+{%- assign about_url = t.root | append: "about/" | relative_url -%}
 {%- assign in_work = false -%}
 {%- if url contains "/work/" -%}{%- assign in_work = true -%}{%- endif -%}
-{%- assign projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang != 'fr'" -%}
-{%- assign current_cat = page.category -%}
-{%- if page.project and current_cat == nil -%}
-  {%- assign current_main = projects | where: "project", page.project | first -%}
+{%- assign current_cat = nil -%}
+{%- if page.project -%}
+  {%- assign current_main = en_projects | where: "project", page.project | first -%}
   {%- assign current_cat = current_main.category -%}
 {%- endif -%}
 <aside class="side" aria-label="Site">
-  <a class="side-brand" href="{{ '/' | relative_url }}">
+  <a class="side-brand" href="{{ root }}">
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z" fill="currentColor"/></svg>
     {{ site.title }}
   </a>
 
   <nav class="side-nav" aria-label="Main">
-    <a href="{{ '/' | relative_url }}" {% if url == "/" %}aria-current="page"{% endif %}>{% include icon.html name="home" %}Home</a>
-    <a href="{{ '/work/' | relative_url }}" {% if url == "/work/" %}aria-current="page"{% elsif in_work %}class="is-parent"{% endif %}>{% include icon.html name="work" %}Work</a>
-    <a href="/games/">{% include icon.html name="games" %}<span>Games</span>{% include icon.html name="external" size=12 %}</a>
-    <a href="{{ '/about/' | relative_url }}" {% if url == "/about/" %}aria-current="page"{% endif %}>{% include icon.html name="about" %}About</a>
+    <a href="{{ root }}" {% if page.layout == "home" %}aria-current="page"{% endif %}>{% include icon.html name="home" %}{{ t.home }}</a>
+    <a href="{{ work_url }}" {% if page.layout == "work" %}aria-current="page"{% elsif in_work %}class="is-parent"{% endif %}>{% include icon.html name="work" %}{{ t.work }}</a>
+    <a href="/games/">{% include icon.html name="games" %}<span>{{ t.games }}</span>{% include icon.html name="external" size=12 %}</a>
+    <a href="{{ about_url }}" {% if page.ref == "about" %}aria-current="page"{% endif %}>{% include icon.html name="about" %}{{ t.about }}</a>
   </nav>
 
-  <div class="side-group" aria-label="Work categories" role="group">
-    <p class="side-label">Work</p>
+  <div class="side-group" role="group" aria-label="{{ t.work }}">
+    <p class="side-label">{{ t.work }}</p>
     {%- for cat in site.data.categories -%}
-      {%- assign items = projects | where: "category", cat.id | sort: "num" | reverse -%}
+      {%- assign items = "" | split: "" -%}
+      {%- for p in projects -%}
+        {%- assign base = en_projects | where: "project", p.project | first -%}
+        {%- if base.category == cat.id -%}{%- assign items = items | push: p -%}{%- endif -%}
+      {%- endfor -%}
       {%- if items.size > 0 -%}
         {%- assign open = false -%}
         {%- if current_cat == cat.id -%}{%- assign open = true -%}{%- endif -%}
-        <a class="side-cat" href="{{ '/work/' | relative_url }}#{{ cat.id }}" data-cat="{{ cat.id }}" {% if open %}aria-expanded="true"{% endif %}>
+        <a class="side-cat" href="{{ work_url }}#{{ cat.id }}" data-cat="{{ cat.id }}" {% if open %}aria-expanded="true"{% endif %}>
           {% if open %}{% include icon.html name="chevron-down" size=12 %}{% else %}{% include icon.html name="chevron-right" size=12 %}{% endif %}
           <span>{{ cat.label }}</span><span class="count">{{ items.size }}</span>
         </a>
@@ -47,14 +54,15 @@
       <span class="live-dot" aria-hidden="true"></span><span class="live-badge">LIVE</span>twitch.tv/{{ site.twitch }}
     </a>
     <div class="side-tools">
-      {%- if page.translation -%}
-        <a href="{{ page.translation | relative_url }}" hreflang="{% if page.lang == 'fr' %}en{% else %}fr{% endif %}">
-          {%- if page.lang == "fr" -%}<b>FR</b> / EN{%- else -%}EN / <b>FR</b>{%- endif -%}
+      {%- if other_url -%}
+        <a href="{{ other_url | relative_url }}" hreflang="{% if lang == 'fr' %}en{% else %}fr{% endif %}" lang="{% if lang == 'fr' %}en{% else %}fr{% endif %}"
+           aria-label="{% if lang == 'fr' %}Read in English{% else %}Lire en français{% endif %}">
+          {%- if lang == "fr" -%}EN / <b>FR</b>{%- else -%}<b>EN</b> / FR{%- endif -%}
         </a>
       {%- else -%}
-        <span>{{ page.lang | default: site.lang | upcase }}</span>
+        <span>{{ lang | upcase }}</span>
       {%- endif -%}
-      <button class="theme-btn" type="button" aria-label="Toggle light / dark theme">{% include icon.html name="moon" size=16 %}{% include icon.html name="sun" size=16 %}</button>
+      <button class="theme-btn" type="button" aria-label="{{ t.theme }}">{% include icon.html name="moon" size=16 %}{% include icon.html name="sun" size=16 %}</button>
     </div>
   </div>
 </aside>

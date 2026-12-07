@@ -3,22 +3,27 @@ layout: default
 ---
 {%- comment -%}
   Une page projet, ou une de ses sous-pages (docs, changelog…).
-  La page principale n'a pas de `tab` ; les sous-pages ont `tab: Docs` et le même `project`.
-  L'en-tête vient toujours de la page principale.
+  - Page principale : pas de `tab`. Sous-pages : `tab: Docs` et le même `project`.
+  - Les infos fixes (num, catégorie, logo, version, date, besoins) viennent
+    toujours de la page principale anglaise : une traduction n'a pas à les répéter.
+  - Titre, accroche et boutons viennent de la page principale dans la langue affichée.
 {%- endcomment -%}
-{%- assign family = site.work | where: "project", page.project | where_exp: "p", "p.lang == page.lang" -%}
-{%- assign main = family | where_exp: "p", "p.tab == nil" | first -%}
-{%- assign subs = family | where_exp: "p", "p.tab != nil" | sort: "tab_order" -%}
-{%- assign cat = site.data.categories | where: "id", main.category | first -%}
+{%- include lang.html -%}
+{%- assign family = site.work | where: "project", page.project -%}
+{%- assign base = family | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang == nil" | first -%}
+{%- assign main = family | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang == page.lang" | first | default: base -%}
+{%- assign en_subs = family | where_exp: "p", "p.tab != nil" | where_exp: "p", "p.lang == nil" | sort: "tab_order" -%}
+{%- assign cat = site.data.categories | where: "id", base.category | first -%}
+{%- assign work_url = t.root | append: "work/" | relative_url -%}
 <div class="wrap">
-  <nav class="crumbs meta" aria-label="Breadcrumb">
-    <a href="{{ '/work/' | relative_url }}">Work</a> / <a href="{{ '/work/' | relative_url }}#{{ cat.id }}">{{ cat.label }}</a> / <span>{{ main.title }}</span>
+  <nav class="crumbs meta" aria-label="{{ t.breadcrumb }}">
+    <a href="{{ work_url }}">{{ t.work }}</a> / <a href="{{ work_url }}#{{ cat.id }}">{{ cat.label }}</a> / <span>{{ main.title }}</span>
   </nav>
 
   <header class="proj-head">
-    {% include mark.html p=main big=true %}
+    {% include mark.html p=base big=true %}
     <div class="proj-id">
-      <p class="meta">{% include num.html n=main.num %}{% if main.subtitle %} · {{ main.subtitle }}{% endif %}</p>
+      <p class="meta">{% include num.html n=base.num %}{% if main.subtitle %} · {{ main.subtitle }}{% endif %}</p>
       <h1>{{ main.title }}</h1>
       {% if main.tagline %}<p class="lede">{{ main.tagline }}</p>{% endif %}
       {%- if main.links -%}
@@ -31,11 +36,16 @@ layout: default
     </div>
   </header>
 
-  {%- if subs.size > 0 -%}
-  <nav class="tabs" aria-label="{{ main.title }} pages">
-    <a href="{{ main.url | relative_url }}" {% if page.tab == nil %}aria-current="page"{% endif %}>Overview</a>
-    {%- for s in subs -%}
-    <a href="{{ s.url | relative_url }}" {% if page.url == s.url %}aria-current="page"{% endif %}>{{ s.tab }}</a>
+  {%- if en_subs.size > 0 -%}
+  <nav class="tabs" aria-label="{{ main.title }}">
+    <a href="{{ main.url | relative_url }}" {% if page.tab == nil %}aria-current="page"{% endif %}>{{ t.overview }}</a>
+    {%- for s in en_subs -%}
+    {%- assign ls = s -%}
+    {%- if lang != "en" -%}
+      {%- assign tr = family | where: "tab", s.tab | where: "lang", lang | first -%}
+      {%- if tr -%}{%- assign ls = tr -%}{%- endif -%}
+    {%- endif -%}
+    <a href="{{ ls.url | relative_url }}" {% if page.tab == s.tab %}aria-current="page"{% endif %}>{{ ls.tab_label | default: s.tab }}</a>
     {%- endfor -%}
   </nav>
   {%- endif -%}
@@ -45,15 +55,15 @@ layout: default
       {{ content }}
     </article>
     <aside class="proj-aside" aria-label="Details">
-      {%- if main.version or main.updated or main.needs -%}
+      {%- if base.version or base.updated or base.needs -%}
       <dl class="facts">
-        {% if main.version %}<dt>Version</dt><dd>{{ main.version }}</dd>{% endif %}
-        {% if main.updated %}<dt>Updated</dt><dd>{{ main.updated | date: "%-d %b %Y" }}</dd>{% endif %}
-        {% if main.needs %}<dt>Needs</dt><dd>{{ main.needs }}</dd>{% endif %}
+        {% if base.version %}<dt>{{ t.version }}</dt><dd>{{ base.version }}</dd>{% endif %}
+        {% if base.updated %}{% assign m = base.updated | date: "%-m" | minus: 1 %}<dt>{{ t.updated }}</dt><dd>{{ base.updated | date: "%-d" }} {{ t.months[m] }} {{ base.updated | date: "%Y" }}</dd>{% endif %}
+        {% if main.needs or base.needs %}<dt>{{ t.needs }}</dt><dd>{{ main.needs | default: base.needs }}</dd>{% endif %}
       </dl>
       {%- endif -%}
-      <nav class="toc" aria-label="On this page" hidden>
-        <p class="meta">On this page</p>
+      <nav class="toc" aria-label="{{ t.on_this_page }}" hidden>
+        <p class="meta">{{ t.on_this_page }}</p>
         <ul></ul>
       </nav>
     </aside>

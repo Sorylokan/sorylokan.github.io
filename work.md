@@ -1,5 +1,6 @@
 ---
 layout: work
+ref: work
 title: Work
 permalink: /work/
 ---

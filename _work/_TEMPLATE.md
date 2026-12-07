@@ -43,6 +43,22 @@ dans assets/sb/mon-projet.txt puis :
 {% raw %}{% include copy.html src="/assets/sb/mon-projet.txt" label="Copy the import string" %}{% endraw %}
 
 <!--
+  Traduction française (facultative) : un fichier index.fr.md à côté, avec seulement
+  ce qui change d'une langue à l'autre :
+    title: Mon projet
+    project: mon-projet
+    lang: fr
+    permalink: /fr/work/mon-projet/
+    tagline: …
+    subtitle: …            (si l'anglais en a un)
+    needs: …               (facultatif, sinon celui de l'anglais)
+    links: …               (boutons traduits)
+  Numéro, catégorie, logo, version et date sont repris de la page anglaise.
+  Le bouton EN / FR apparaît tout seul. Une sous-page se traduit pareil
+  (docs.fr.md avec le même `tab` que l'anglais, et lang: fr).
+-->
+
+<!--
   Sous-pages (docs, changelog…) : un autre fichier dans le même dossier, avec seulement :
     title: Mon projet docs
     project: mon-projet

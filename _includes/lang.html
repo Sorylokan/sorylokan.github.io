@@ -1,0 +1,31 @@
+{%- comment -%}
+  Prépare la langue de la page. Définit :
+    lang        "en" ou "fr"
+    t           les textes d'interface (_data/i18n.yml)
+    other_url   l'adresse de la même page dans l'autre langue, s'il y en a une
+    projects    les projets (pages principales), dans la langue de la page quand
+                la traduction existe, sinon en anglais
+  Une page française a `lang: fr`. Pour les pages hors projets, la traduction
+  est trouvée grâce à une clé `ref` identique dans les deux fichiers.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+
+{%- assign other_url = nil -%}
+{%- if page.project -%}
+  {%- assign other = site.work | where: "project", page.project | where_exp: "p", "p.tab == page.tab" | where_exp: "p", "p.lang != page.lang" | first -%}
+{%- elsif page.ref -%}
+  {%- assign other = site.pages | where: "ref", page.ref | where_exp: "p", "p.lang != page.lang" | first -%}
+{%- endif -%}
+{%- if other -%}{%- assign other_url = other.url -%}{%- endif -%}
+
+{%- assign en_projects = site.work | where_exp: "p", "p.tab == nil" | where_exp: "p", "p.lang == nil" | sort: "num" | reverse -%}
+{%- if lang == "fr" -%}
+  {%- assign projects = "" | split: "" -%}
+  {%- for p in en_projects -%}
+    {%- assign fr = site.work | where: "project", p.project | where_exp: "x", "x.tab == nil" | where: "lang", "fr" | first -%}
+    {%- if fr -%}{%- assign projects = projects | push: fr -%}{%- else -%}{%- assign projects = projects | push: p -%}{%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign projects = en_projects -%}
+{%- endif -%}

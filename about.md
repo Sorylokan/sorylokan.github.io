@@ -1,5 +1,6 @@
 ---
 title: About
+ref: about
 permalink: /about/
 ---
 

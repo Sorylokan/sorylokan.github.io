@@ -1,5 +1,6 @@
+{%- include lang.html -%}
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang }}">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +10,13 @@
       if (t) document.documentElement.dataset.theme = t;
     })();
   </script>
+  {%- if page.layout == "home" %}
+  {% include old-links.html %}
+  {%- endif %}
   {% seo %}
+  {%- if other_url %}
+  <link rel="alternate" hreflang="{% if lang == 'fr' %}en{% else %}fr{% endif %}" href="{{ other_url | absolute_url }}">
+  {%- endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -24,7 +31,7 @@
         {{ content }}
       </div>
       <footer class="panel-foot">
-        <span>Sorylokan · made by hand</span>
+        <span>{{ t.footer }}</span>
         <nav aria-label="Elsewhere">
           <a href="https://bsky.app/profile/sorylokan.bsky.social">Bluesky</a>
           <a href="https://twitch.tv/{{ site.twitch }}">Twitch</a>
@@ -35,6 +42,7 @@
       </footer>
     </main>
   </div>
+  <script>window.T = {{ t | jsonify }};</script>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

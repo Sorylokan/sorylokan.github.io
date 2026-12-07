@@ -1,5 +1,6 @@
 ---
 layout: home
+ref: home
 title: Sorylokan
 headline: I make tools for streamers, and learn as I go.
 ---
