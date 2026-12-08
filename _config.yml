@@ -4,6 +4,8 @@ url: https://sorylokan.github.io
 baseurl: ""
 lang: en
 twitch: sorylokan
+webmaster_verifications:
+  google: y_eGiQaHqkpPlYwnp6tXu4cpMAbFWlzWvgDCwqIi9y8
 
 markdown: kramdown
 kramdown:
